@@ -1,0 +1,78 @@
+{
+  "name": "dsh-bill",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness 插件：输入框下方实时显示当前计费时段与本会话累计花费。DeepSeek 官方通道按峰谷价（人民币）计，用户导入的其他 provider 按 OpenRouter 价目估算（美元）",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YumeAyai/dsh-bill.git"
+  },
+  "homepage": "https://github.com/YumeAyai/dsh-bill#readme",
+  "author": "YumeAyai",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./src/client/index.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\" && tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "plugin",
+    "计费",
+    "花费",
+    "峰谷定价",
+    "峰谷",
+    "openrouter",
+    "成本估算"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.2.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3"
+  }
+}
